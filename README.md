@@ -33,6 +33,9 @@ This project handles products, cart, orders, and payment logic.
 
 ---
 
+## 🔗 Frontend Repository
+https://github.com/Selty-tech/ecommerce-frontend
+
 ## ▶️ Run Locally
 
 ```bash
