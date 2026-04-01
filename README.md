@@ -1,17 +1,67 @@
-## Intro to the Project
-This is the backend for the [ecommerce-project](https://github.com/SuperSimpleDev/ecommerce-project).
-- 95% of the code was generated with AI.
+# 🛒 E-commerce Backend
 
-## Video Tutorials
-**Part 1 - Create the Backend:** https://youtu.be/vBprybSmJs8
+Backend API for an e-commerce application built with Node.js and Express.
+This project handles products, cart, orders, and payment logic.
 
-## Set up this backend
-1. Make sure you have NodeJS installed (version 22+). If not, [click here to install](https://nodejs.org/).
-2. Download this code by clicking the green `Code` button (in the top-right) > Click `Download Zip`.
-3. Unzip the code. On Windows, right-click the zip file > `Extract All`. On Mac, double-click the zip file.
-4. Open this code in VSCode.
-5. At the top menu of VSCode, click `Terminal` > `New Terminal`.
-6. In the Terminal, run `npm install`, and run `npm run dev`.
+---
 
-## Troubleshooting
-If you run into issues, see the [troubleshooting steps](troubleshooting.md).
+## 🚀 Features
+
+* 📦 Products API
+* 🛒 Cart management
+* 📑 Orders system
+* 💳 Payment summary logic
+* 🗄 SQLite database
+
+---
+
+## 🛠 Tech Stack
+
+* Node.js
+* Express.js
+* SQLite
+
+---
+
+## 📁 Project Structure
+
+* `/routes` → API endpoints (products, cart, orders, etc.)
+* `/models` → data models
+* `/images` → product images
+* `server.js` → main server file
+* `database.sqlite` → local database
+
+---
+
+## ▶️ Run Locally
+
+```bash
+npm install
+node server.js
+```
+
+Server runs on:
+http://localhost:3000
+
+---
+
+## 🔗 API Example
+
+* GET `/products` → get all products
+* POST `/orders` → create order
+
+---
+
+## 📌 Notes
+
+* This project was built as part of a learning tutorial
+* Focus is on backend structure and API design
+* Works together with the frontend React app
+
+---
+
+## 📌 Future Improvements
+
+* Authentication (login/register)
+* Deploy backend (Render / Railway)
+* Connect to real database (PostgreSQL / MongoDB)
