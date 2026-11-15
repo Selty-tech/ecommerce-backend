@@ -1,70 +1,57 @@
-# 🛒 E-commerce Backend
+# E-commerce API Demo
 
-Backend API for an e-commerce application built with Node.js and Express.
-This project handles products, cart, orders, and payment logic.
+An Express API that powers the sample storefront. It provides a product catalogue, delivery options, cart operations, server-calculated totals, sample orders, and package tracking data.
 
----
+## Live demos
 
-## 🚀 Features
+- API landing page: https://ecommerce-api-demo-selty2.vercel.app/
+- Storefront: https://ecommerce-store-demo-selty2.vercel.app/
+- Storefront source: https://github.com/Selty-tech/ecommerce-frontend
 
-* 📦 Products API
-* 🛒 Cart management
-* 📑 Orders system
-* 💳 Payment summary logic
-* 🗄 SQLite database
+The API landing page links to the public read endpoints. The demo uses fictional products and simulated orders; it does not accept payments or create customer accounts.
 
----
+## API endpoints
 
-## 🛠 Tech Stack
+The hosted API is available under `/api`:
 
-* Node.js
-* Express.js
-* SQLite
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/api/products` | List products; add `?search=...` to search names and keywords |
+| GET | `/api/delivery-options` | List delivery choices |
+| GET / POST | `/api/cart-items` | Read the current cart or add a product |
+| PUT / DELETE | `/api/cart-items/:productId` | Change or remove a cart item |
+| GET / POST | `/api/orders` | Read recent orders or place a simulated order |
+| GET | `/api/orders/:orderId` | Read one order |
+| GET | `/api/payment-summary` | Calculate totals for the current cart |
 
----
+Local Express routes also accept these paths without `/api`, for example `/products`.
 
-## 📁 Project Structure
+## Run locally
 
-* `/routes` → API endpoints (products, cart, orders, etc.)
-* `/models` → data models
-* `/images` → product images
-* `server.js` → main server file
-* `database.sqlite` → local database
+Requires Node.js and npm.
 
----
-
-## 🔗 Frontend Repository
-https://github.com/Selty-tech/ecommerce-frontend
-
-## ▶️ Run Locally
-
-```bash
+```sh
 npm install
-node server.js
+npm start
 ```
 
-Server runs on:
-http://localhost:3000
+The API listens on `http://localhost:3000`. Try `http://localhost:3000/products` to see the sample catalogue. Local runs use the SQL.js SQLite-compatible adapter and save the database to `database.sqlite`.
 
----
+## Demo data and persistence
 
-## 🔗 API Example
+On the public Vercel demo, each browser keeps a bounded sample cart and its recent orders in secure, HTTP-only cookies. The server calculates product and delivery prices from the sample catalogue. The demo's `/reset` route is available locally only and is disabled on Vercel.
 
-* GET `/products` → get all products
-* POST `/orders` → create order
+To use persistent PostgreSQL instead, set `DATABASE_URL` to a Supabase Transaction Pooler connection string (port `6543`) in the Vercel project's production environment. The server uses SSL, limits each serverless instance to one database connection, and seeds the sample data on first use. For local Supabase development, copy `.env.example` to `.env` and replace its placeholders. Never commit a real connection string.
 
----
+## Mobile layout
 
-## 📌 Notes
+The API landing page uses fluid page and card spacing, wraps long endpoint text, and gives endpoint links 44-pixel touch targets. The hosted page and all four endpoint links were checked in a browser at 320, 375, 390, 768, and 1440 pixels, plus portrait and landscape viewports.
 
-* This project was built as part of a learning tutorial
-* Focus is on backend structure and API design
-* Works together with the frontend React app
+## Project files
 
----
-
-## 📌 Future Improvements
-
-* Authentication (login/register)
-* Deploy backend (Render / Railway)
-* Connect to real database (PostgreSQL / MongoDB)
+- `server.js` — Express routes and sample database initialization
+- `routes/` — product, cart, order, delivery, summary, and demo-session routes
+- `models/` — Sequelize models and database adapters
+- `api/` — Vercel serverless entry points
+- `index.html` — public API demo landing page
+- `images/` — product images served to the storefront

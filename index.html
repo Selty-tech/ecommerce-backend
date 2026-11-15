@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101814" />
+    <title>E-commerce API Demo</title>
+    <style>
+      :root { color-scheme: dark; font: 16px/1.6 system-ui, sans-serif; background: #101814; color: #ecf3ed; }
+      body { box-sizing: border-box; width: 100%; max-width: 808px; margin: clamp(40px, 12vh, 120px) auto; padding: 0 clamp(16px, 6vw, 32px); }
+      .eyebrow { color: #a7ef63; text-transform: uppercase; letter-spacing: .14em; font-size: .76rem; }
+      h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; margin: 20px 0; }
+      p { color: #adb9b0; max-width: 58ch; }
+      code { color: #a7ef63; overflow-wrap: anywhere; }
+      a { color: #a7ef63; }
+      .panel { border: 1px solid #34453a; border-radius: 16px; padding: clamp(16px, 4vw, 24px); margin-top: clamp(24px, 5vw, 32px); }
+      ul { display: grid; gap: 8px; }
+      .panel a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; margin-left: -8px; border-radius: 6px; }
+      .panel a:hover { background: #1b2a20; }
+      a:focus-visible { outline: 2px solid #a7ef63; outline-offset: 2px; }
+      small { color: #839087; }
+    </style>
+  </head>
+  <body>
+    <span class="eyebrow">Portfolio project · API demo</span>
+    <h1>E-commerce<br />backend.</h1>
+    <p>A live REST API for the accompanying storefront, with sample products, cart, checkout, and orders. It has no real payments or customer accounts.</p>
+    <div class="panel">
+      <strong>Try an endpoint</strong>
+      <ul>
+        <li><a href="/api/products"><code>GET /api/products</code></a></li>
+        <li><a href="/api/delivery-options"><code>GET /api/delivery-options</code></a></li>
+        <li><a href="/api/cart-items"><code>GET /api/cart-items</code></a></li>
+        <li><a href="/api/payment-summary"><code>GET /api/payment-summary</code></a></li>
+      </ul>
+      <small>The public preview uses a sample catalogue and browser-specific cart and demo orders. No real purchases are made.</small>
+    </div>
+  </body>
+</html>
